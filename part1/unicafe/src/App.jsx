@@ -1,20 +1,18 @@
 import { useState } from 'react'
 
-const Button = ({ onClick, text }) => {
-  return (
-    <button onClick={onClick}>{text}</button>
-  )
-}
+const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
+
+const StatisticLine = ({ text, value }) => <p>{text} {value}</p>
 
 const Statistics = ({ good, neutral, bad, total }) => {
   return (
     <div>
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
-      <p>all {total}</p>
-      <p>avg {(good - bad) / total}</p>
-      <p>positive {(good / total) * 100}%</p>
+      <StatisticLine text='good'     value={good} />
+      <StatisticLine text='neutral'  value={neutral} />
+      <StatisticLine text='bad'      value={bad} />
+      <StatisticLine text='all'      value={total} />
+      <StatisticLine text='avg'      value={(good - bad) / total} />
+      <StatisticLine text='positive' value={`${(good / total) * 100}%`} />
     </div>
   )
 }
@@ -29,9 +27,9 @@ const App = () => {
   return (
     <div>
       <h2>give feedback</h2>
-      <Button onClick={() => setGood(good + 1)} text='good' />
+      <Button onClick={() => setGood(good + 1)}       text='good' />
       <Button onClick={() => setNeutral(neutral + 1)} text='neutral' />
-      <Button onClick={() => setBad(bad + 1)} text='bad' />
+      <Button onClick={() => setBad(bad + 1)}         text='bad' />
       <h2>statistics</h2>
       {total > 0 ? (
         <Statistics good={good} neutral={neutral} bad={bad} total={total} />
