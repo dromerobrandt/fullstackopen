@@ -2,6 +2,16 @@ import { useState } from 'react'
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
+const Anecdote = ({ title, anecdote, votes }) => {
+  return (
+    <div>
+      <h2>{title}</h2>
+      <div>{anecdote}</div>
+      <div>has {votes} votes</div>
+    </div>
+  )
+}
+
 const anecdotes = [
   'If it hurts, do it more often.',
   'Adding manpower to a late software project makes it later!',
@@ -25,14 +35,17 @@ const App = () => {
     setVotes(copy)
   }
 
+  const maxVotes = Math.max(...votes)
+  const mostVoted = anecdotes[votes.indexOf(maxVotes)]
+
   return (
     <div>
-      <div>{anecdotes[selected]}</div>
-      <div>has {votes[selected]} votes</div>
+      <Anecdote title='Anecdote of the day' anecdote={anecdotes[selected]} votes={votes[selected]} />
       <div>
         <Button onClick={vote} text='vote' />
         <Button onClick={nextAnecdote} text='next anecdote' />
       </div>
+      <Anecdote title='Anecdote with most votes' anecdote={mostVoted} votes={maxVotes} />
     </div>
   )
 }
