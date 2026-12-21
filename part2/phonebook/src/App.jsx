@@ -36,13 +36,23 @@ const App = () => {
       })
   }
 
+  const removePerson = person => {
+    if (window.confirm(`Delete ${person.name}?`))
+      personService
+        .remove(person.id)
+        .then(() =>
+          setPersons(persons.filter(p => p.id !== person.id))
+        )
+  }
+
   const handleChange = (event) => 
     setNewPerson({...newPerson, [event.target.name]: event.target.value})
 
   const changeFilter = (event) => setFilter(event.target.value)
 
-  const filteredPersons = persons.filter((person =>
-    person.name.toLowerCase().includes(filter.toLowerCase())))
+  const filteredPersons = persons.filter(person =>
+    person.name.toLowerCase().includes(filter.toLowerCase())
+  )
 
   return (
     <div>
@@ -55,7 +65,7 @@ const App = () => {
         addPerson={addPerson}
       />
       <h2>Numbers</h2>
-      <Persons persons={filteredPersons} />
+      <Persons persons={filteredPersons} removePerson={removePerson} />
     </div>
   )
 }

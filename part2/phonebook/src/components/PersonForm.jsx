@@ -1,6 +1,4 @@
-import InputField from "./InputField"
-
-const Button = ({ type, text }) => <button type={type}>{text}</button>
+import InputField from './InputField'
 
 const PersonForm = ({
   newPerson,
@@ -21,7 +19,7 @@ const PersonForm = ({
         value={newPerson.number}
         onChange={handleChange}
       />
-      <Button type='submit' text='add'/>
+      <button type='submit'>add</button>
     </form>
   )
 }
