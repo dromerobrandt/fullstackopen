@@ -20,6 +20,8 @@ const App = () => {
       )
   }, [])
 
+  const resetField = () => setNewPerson({ name: '', number: ''})
+
   const addPerson = (event) => {
     event.preventDefault()
 
@@ -27,12 +29,14 @@ const App = () => {
       const id = persons.find(p => p.name === newPerson.name).id
       if (window.confirm(
         `${newPerson.name} is already added to phonebooks, replace the old number with a new one?`
-      ))
+      )) {
         personService
           .update(id, newPerson)
           .then(returnedPerson =>
             setPersons(persons.map(person => person.id !== id ? person : returnedPerson))
           )
+        resetField()
+      }
       return
     }
     
@@ -40,7 +44,7 @@ const App = () => {
       .create(newPerson)
       .then(returnedPerson => {
         setPersons(persons.concat(returnedPerson))
-        setNewPerson({ name: '', number: ''})
+        resetField()
       })
   }
 
