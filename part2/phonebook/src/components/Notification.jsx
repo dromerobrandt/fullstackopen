@@ -1,9 +1,9 @@
-const Notification = ({ message }) => {
-  if (message === null)
+const Notification = ({ notification }) => {
+  if (notification.message === null)
     return null
 
   const messageStyle = {
-    color: 'green',
+    color: notification.color,
     background: 'lightgrey',
     fontSize: '20px',
     borderStyle: 'solid',
@@ -14,7 +14,7 @@ const Notification = ({ message }) => {
 
   return (
     <div style={messageStyle}>
-      {message}
+      {notification.message}
     </div>
   )
 }

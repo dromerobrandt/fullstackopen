@@ -12,7 +12,10 @@ const App = () => {
     number: '',
   })
   const [filter, setFilter] = useState('')
-  const [message, setMessage] = useState(null)
+  const [notification, setNotification] = useState({
+    message: null,
+    color:   null
+  })
 
   useEffect(() => {
     personService
@@ -23,6 +26,14 @@ const App = () => {
   }, [])
 
   const resetField = () => setNewPerson({ name: '', number: ''})
+
+  const resetNotification = () =>
+    setTimeout(() => {
+      setNotification({
+        message: null,
+        color:   null
+      })
+    }, 5000)
 
   const addPerson = (event) => {
     event.preventDefault()
@@ -37,7 +48,14 @@ const App = () => {
           .then(returnedPerson =>
             setPersons(persons.map(person => person.id !== id ? person : returnedPerson))
           )
-        resetField()
+          .catch(error => {
+            setNotification({
+              message: `Information of ${newPerson.name} has already been removed from server`,
+              color:   'red'
+            })
+            resetNotification()
+          })
+          resetField()
       }
       return
     }
@@ -46,10 +64,11 @@ const App = () => {
       .create(newPerson)
       .then(returnedPerson => {
         setPersons(persons.concat(returnedPerson))
-        setMessage(`Added ${returnedPerson.name}`)
-        setTimeout(() => {
-          setMessage(null)
-        }, 5000)
+        setNotification({
+          message: `Added ${returnedPerson.name}`,
+          color:   'green'
+        })
+        resetNotification()
         resetField()
       })
   }
@@ -76,7 +95,7 @@ const App = () => {
     <div>
       <h2>Phonebook</h2>
       <Filter filter={filter} changeFilter={changeFilter} />
-      <Notification message={message} />
+      <Notification notification={notification} />
       <h2>add a new</h2>
       <PersonForm 
         newPerson={newPerson}
