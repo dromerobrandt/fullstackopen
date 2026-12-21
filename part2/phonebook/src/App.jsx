@@ -3,6 +3,7 @@ import Persons from './components/Persons'
 import PersonForm from './components/PersonForm'
 import Filter from './components/Filter'
 import personService from './services/persons'
+import Notification from './components/Notification'
 
 const App = () => {
   const [persons, setPersons] = useState([])
@@ -11,6 +12,7 @@ const App = () => {
     number: '',
   })
   const [filter, setFilter] = useState('')
+  const [message, setMessage] = useState(null)
 
   useEffect(() => {
     personService
@@ -44,6 +46,10 @@ const App = () => {
       .create(newPerson)
       .then(returnedPerson => {
         setPersons(persons.concat(returnedPerson))
+        setMessage(`Added ${returnedPerson.name}`)
+        setTimeout(() => {
+          setMessage(null)
+        }, 5000)
         resetField()
       })
   }
@@ -70,6 +76,7 @@ const App = () => {
     <div>
       <h2>Phonebook</h2>
       <Filter filter={filter} changeFilter={changeFilter} />
+      <Notification message={message} />
       <h2>add a new</h2>
       <PersonForm 
         newPerson={newPerson}
