@@ -24,7 +24,15 @@ const App = () => {
     event.preventDefault()
 
     if (persons.some(person => person.name === newPerson.name)) {
-      alert(`${newPerson.name} is already added to phonebook`)
+      const id = persons.find(p => p.name === newPerson.name).id
+      if (window.confirm(
+        `${newPerson.name} is already added to phonebooks, replace the old number with a new one?`
+      ))
+        personService
+          .update(id, newPerson)
+          .then(returnedPerson =>
+            setPersons(persons.map(person => person.id !== id ? person : returnedPerson))
+          )
       return
     }
     
