@@ -21,17 +21,28 @@ const App = () => {
   const [query, setQuery] = useState('')
   const [countries, setCountries] = useState([])
   const [selected, setSelected] = useState(null)
+  const [weather, setWeather] = useState(null)
+  
+  const showCountry = (country) => {
+    setSelected(country)
+    setWeather(null)
+    if (country.capital)
+      countryService
+        .getWeather(country.capital[0])
+        .then(weather => setWeather(weather))
+  }
 
   const handleQueryChange = (event) => {
     setQuery(event.target.value)
     allCountries.then(countries => {
       const matches = findMatches(event.target.value, countries)
       setCountries(matches)
-      setSelected(matches.length === 1 ? matches[0] : null)
+      if (matches.length === 1)
+        showCountry(matches[0])
+      else
+        setSelected(null)
     })
   }
-
-  const selectCountry = (country) => setSelected(country)
 
   return (
     <div>
@@ -42,8 +53,8 @@ const App = () => {
         onChange={handleQueryChange}
       />
       {!selected
-        ? <CountriesList countries={countries} selectCountry={selectCountry}/>
-        : <CountryInformation country={selected}/>
+        ? <CountriesList countries={countries} selectCountry={showCountry}/>
+        : <CountryInformation country={selected} weather={weather}/>
       }
     </div>
   )
