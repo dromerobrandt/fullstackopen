@@ -55,7 +55,7 @@ const App = () => {
             })
             resetNotification()
           })
-          resetField()
+        resetField()
       }
       return
     }
