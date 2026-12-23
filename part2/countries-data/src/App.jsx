@@ -20,13 +20,18 @@ const findMatches = (query, countries) => {
 const App = () => {
   const [query, setQuery] = useState('')
   const [countries, setCountries] = useState([])
+  const [selected, setSelected] = useState(null)
 
   const handleQueryChange = (event) => {
     setQuery(event.target.value)
-    allCountries.then(countries =>
-      setCountries(findMatches(event.target.value, countries))
-    )
+    allCountries.then(countries => {
+      const matches = findMatches(event.target.value, countries)
+      setCountries(matches)
+      setSelected(matches.length === 1 ? matches[0] : null)
+    })
   }
+
+  const selectCountry = (country) => setSelected(country)
 
   return (
     <div>
@@ -36,9 +41,9 @@ const App = () => {
         value={query}
         onChange={handleQueryChange}
       />
-      {countries.length !== 1
-        ? <CountriesList countries={countries}/>
-        : <CountryInformation country={countries[0]}/>
+      {!selected
+        ? <CountriesList countries={countries} selectCountry={selectCountry}/>
+        : <CountryInformation country={selected}/>
       }
     </div>
   )
