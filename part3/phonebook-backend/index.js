@@ -71,12 +71,14 @@ app.post('/api/persons/', (request, response) => {
       error: 'name must be unique'
     })
   
-  persons = persons.concat({
+  const person = {
     ...body,
-    id:generateId()
-  })
+    id: generateId()
+  }
 
-  response.json(persons)
+  persons = persons.concat(person)
+
+  response.json(person)
 })
 
 const PORT = 3001
