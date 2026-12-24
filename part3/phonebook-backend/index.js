@@ -72,11 +72,11 @@ app.post('/api/persons/', (request, response) => {
     })
   
   const person = {
-    ...body,
-    id: generateId()
+    id: generateId(),
+    ...body
   }
 
-  persons = persons.concat(person)
+  persons.push(person)
 
   response.json(person)
 })
