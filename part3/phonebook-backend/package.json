@@ -1,0 +1,31 @@
+{
+  "name": "phonebook-backend",
+  "version": "1.0.0",
+  "description": "Backend of phonebook application",
+  "keywords": [
+    "phonebook",
+    "backend",
+    "fullstackopen",
+    "university",
+    "helsinki"
+  ],
+  "homepage": "https://github.com/dromerobrandt/fullstackopen#readme",
+  "bugs": {
+    "url": "https://github.com/dromerobrandt/fullstackopen/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dromerobrandt/fullstackopen.git"
+  },
+  "author": "Diego Romero Brandt",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
