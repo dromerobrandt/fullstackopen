@@ -55,6 +55,30 @@ app.delete('/api/persons/:id', (request, response) => {
   response.status(204).end()
 })
 
+const generateId = () => Math.random().toString().substring(2,10)
+
+app.post('/api/persons/', (request, response) => {
+  const body = request.body
+
+  for (const field of ['name', 'number'])
+    if (!body[field])
+      return response.status(400).json({
+        error: `${field} is missing`
+      })
+
+  if (persons.some(person => person.name === body.name))
+    return response.status(409).json({
+      error: 'name must be unique'
+    })
+  
+  persons = persons.concat({
+    ...body,
+    id:generateId()
+  })
+
+  response.json(persons)
+})
+
 const PORT = 3001
 app.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`)
